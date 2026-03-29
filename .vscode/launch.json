@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FW: J-Link Attach (Cortex-Debug)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "jlink",
+      "device": "R7FA4M1AB",
+      "interface": "swd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${input:elfPath}"
+    },
+    {
+      "name": "FW: OpenOCD Attach (Cortex-Debug)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "openocd",
+      "device": "R7FA4M1AB",
+      "configFiles": [
+        "${input:openocdCfg}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "executable": "${input:elfPath}"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "elfPath",
+      "type": "promptString",
+      "description": "ELF file path",
+      "default": "${workspaceFolder}/firmware/build/Debug/InvertedPendulumRA.elf"
+    },
+    {
+      "id": "openocdCfg",
+      "type": "promptString",
+      "description": "OpenOCD board/interface cfg",
+      "default": "interface/cmsis-dap.cfg"
+    }
+  ]
+}

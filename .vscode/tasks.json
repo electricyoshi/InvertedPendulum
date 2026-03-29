@@ -1,0 +1,97 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "fw: build",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/build/build_firmware.ps1",
+        "-Workspace",
+        "${workspaceFolder}\\.e2studio-workspace",
+        "-Project",
+        "InvertedPendulumRA",
+        "-Configuration",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "fw: flash usb",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/flash/flash_usb.ps1",
+        "-Image",
+        "${input:imagePath}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "fw: flash swd",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/flash/flash_swd.ps1",
+        "-Image",
+        "${input:imagePath}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "fw: serial monitor",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "tools/serial/monitor.py",
+        "--port",
+        "${input:serialPort}",
+        "--baud",
+        "${input:serialBaud}",
+        "--timestamp"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "imagePath",
+      "type": "promptString",
+      "description": "Path to image/ELF to flash",
+      "default": "${workspaceFolder}\\firmware\\build\\Debug\\InvertedPendulumRA.elf"
+    },
+    {
+      "id": "serialPort",
+      "type": "promptString",
+      "description": "COM port for USB CDC",
+      "default": "COM7"
+    },
+    {
+      "id": "serialBaud",
+      "type": "promptString",
+      "description": "Serial baud",
+      "default": "115200"
+    }
+  ]
+}
